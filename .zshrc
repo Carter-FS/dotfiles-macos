@@ -70,3 +70,15 @@ eval "$(zoxide init zsh)"
 
 # Claude Code tutor mode
 alias tutor='claude --agent tutor --disallowedTools "Write,Edit,MultiEdit,NotebookEdit" --permission-mode plan'
+
+# wizard (omarchy box) over tailscale
+alias wizard='ssh wizard'
+wizard-screen() {
+  ssh wizard 'systemctl --user is-active -q wayvnc || systemd-run --user --unit=wayvnc -E WAYLAND_DISPLAY=wayland-1 wayvnc' && open vnc://wizard:5900
+}
+ani() {
+  nc -z localhost 6969 2>/dev/null || ssh -f -N -L 6969:127.0.0.1:6969 -L 8765:127.0.0.1:8765 wizard
+  open http://localhost:6969
+}
+alias lacie='open smb://carter@wizard/lacie'
+alias wizard-home='open smb://carter@wizard/home'
