@@ -78,4 +78,7 @@ yabai -m rule --add app="^FaceTime$" manage=off
 yabai -m rule --add app="^Finder$" title="(Co(py|nnect)|Move|Info|Pref)" manage=off
 yabai -m rule --add app="^System Information$" title="About This Mac" manage=off
 
+# Apply rules to windows that already exist (rules otherwise only hit new windows)
+yabai -m rule --apply
+
 echo "yabai configuration loaded (omarchy-style).."
