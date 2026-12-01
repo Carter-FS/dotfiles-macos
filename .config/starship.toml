@@ -1,7 +1,6 @@
-# Omarchy-style starship prompt
 add_newline = true
 command_timeout = 200
-format = "[$directory$git_branch$git_status]($style)$character"
+format = "$hostname[$directory$git_branch$git_status]($style)$python$character"
 
 [character]
 error_symbol = "[✗](bold cyan)"
@@ -11,7 +10,7 @@ success_symbol = "[❯](bold cyan)"
 truncation_length = 2
 truncation_symbol = "…/"
 repo_root_style = "bold cyan"
-repo_root_format = "[$repo_root]($style)[$path]($style)[$read_only]($read_only_style) "
+repo_root_format = "[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
 
 [git_branch]
 format = "[$branch]($style) "
@@ -23,11 +22,22 @@ style      = "cyan"
 ahead      = "⇡${count} "
 diverged   = "⇕⇡${ahead_count}⇣${behind_count} "
 behind     = "⇣${count} "
-conflicted = " "
-up_to_date = " "
+conflicted = " "
+up_to_date = " "
 untracked  = "? "
-modified   = " "
+modified   = " "
 stashed    = ""
 staged     = ""
 renamed    = ""
 deleted    = ""
+
+[python]
+format = '[(\($virtualenv\) )](bold yellow)'
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+[hostname]
+ssh_only = true
+style = "bold purple"
+format = "[$hostname]($style) "
